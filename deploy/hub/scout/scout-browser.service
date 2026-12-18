@@ -1,0 +1,23 @@
+[Unit]
+Description=Scout shared Chromium (one profile for every agent web call)
+Requires=scout-xvfb.service
+After=scout-xvfb.service
+
+[Service]
+User=scout
+Environment=DISPLAY=:99
+Environment=TZ=America/Panama
+Environment=LANG=es_CO.UTF-8
+ExecStartPre=/bin/sleep 1
+ExecStart=/usr/bin/chromium --user-data-dir=/var/lib/scout/profile \
+  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 \
+  --remote-allow-origins=http://127.0.0.1:9222 \
+  --no-first-run --no-default-browser-check --disable-sync --password-store=basic \
+  --lang=es-CO --window-size=1920,1080 --start-maximized about:blank
+Restart=on-failure
+RestartSec=5
+MemoryMax=2500M
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target

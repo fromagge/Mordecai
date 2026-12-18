@@ -1,0 +1,1 @@
+ALTER TABLE sessions ADD COLUMN primary_model TEXT NOT NULL DEFAULT '';

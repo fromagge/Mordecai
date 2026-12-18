@@ -1,0 +1,5 @@
+ALTER TABLE projects ADD COLUMN fallback_agent TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN primary_agent TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN primary_cli_session_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN fallback_until TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN fallback_seq INTEGER NOT NULL DEFAULT 0;

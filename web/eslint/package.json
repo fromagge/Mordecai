@@ -1,0 +1,13 @@
+{
+  "name": "switchboard-web-lint",
+  "private": true,
+  "description": "ESLint toolchain, kept apart because typescript-eslint needs the TypeScript 6 JS API while the app type-checks with TypeScript 7.",
+  "version": "0.0.0",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

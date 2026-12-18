@@ -1,0 +1,6 @@
+{
+  "summary": "Split a restaurant bill per person from a list of items, with tip and a total check",
+  "scope": "shared",
+  "platforms": ["linux", "macos"],
+  "run": "python3 ~/.cache/toolbox/bill-split/bill_split.py bill.json"
+}

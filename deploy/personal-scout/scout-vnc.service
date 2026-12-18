@@ -1,0 +1,13 @@
+[Unit]
+Description=Scout screen (x11vnc on 127.0.0.1:5999, tunnelled to the hub's /scout/)
+Requires=scout-xvfb.service
+After=scout-xvfb.service
+
+[Service]
+User=scout
+ExecStart=/usr/bin/x11vnc -display :99 -localhost -rfbport 5999 -forever -shared -nopw -noxdamage -quiet
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

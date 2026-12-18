@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+const fs = require("node:fs");
+const path = require("node:path");
+const readline = require("node:readline");
+const { randomUUID } = require("node:crypto");
+
+const argv = process.argv.slice(2);
+if (argv[0] === "--version") { console.log("9.9.9 (Fake)"); process.exit(0); }
+if (argv[0] === "mcp") { console.log("No MCP servers configured."); process.exit(0); }
+
+const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
+const sessionId = arg("--resume") || randomUUID();
+const emit = (o) => process.stdout.write(JSON.stringify(o) + "\n");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+if (argv.includes("--no-session-persistence")) {
+  let input = "";
+  process.stdin.on("data", (chunk) => { input += chunk; });
+  process.stdin.on("end", () => {
+    if (arg("--json-schema")?.includes('"priority"') && arg("--json-schema")?.includes('"body_md"')) {
+      const context = (input.match(/Written context:\n([^\n]*)/) || [])[1] || "Voice note";
+      const shots = (input.match(/^- \/.*image-\d+\.\w+$/gm) || []).length;
+      const readable = arg("--tools") === "Read";
+      emit({ type: "result", structured_output: {
+        title: `Ticket: ${context.slice(0, 50)}`,
+        type: /bug|broken|loop/i.test(context) ? "bug" : "task",
+        priority: "high",
+        labels: ["e2e", "fake"],
+        body_md: `## Summary\n${context}\n\n## Context\nScreenshots seen by the agent: ${readable ? shots : 0}\n\n## Acceptance criteria\n- [ ] It works\n\n## Open questions\n- None\n`,
+      }, total_cost_usd: 0.001 });
+      return;
+    }
+    if (arg("--json-schema")?.includes('"memories"')) {
+      const evidence = JSON.parse(input);
+      const preference = evidence.existing_memories.find(m => m.kind === "preference" && m.body_md.includes("no Claude co-author trailer"));
+      const promote = preference && evidence.requested_scope.scope === "project" && arg("--system-prompt").includes("ALL workstreams");
+      emit({ type: "result", structured_output: {memories: promote ? [{scope:"project",kind:"preference",title:"Commit attribution",body_md:preference.body_md,source_session_ids:preference.source_session_ids,confidence:1}] : [], roles:[]}, total_cost_usd:0.001 });
+      return;
+    }
+    emit({ type: "result", structured_output: {
+      title: input.includes("Imported question for shipment-tracker") ? "Imported shipment chat" : "Imported sample chat",
+      summary_md: "Fixture analysis summary: imported history was analyzed.",
+      one_line: "Fixture analysis summary", workstream: input.includes("Imported question for shipment-tracker") ? "Shipment Tracker" : "Sample Tracker",
+      tickets: [], primary_ticket: null, outcome: "done", decisions: [], files: [], learnings: [], open_questions: [], tags: [],
+    }, total_cost_usd: 0.001 });
+  });
+  return;
+}
+
+// Approvals arrive the way the real CLI asks with --permission-prompt-tool stdio:
+// a can_use_tool control_request on stdout, answered by a control_response on stdin.
+const approvals = new Map();
+let asked = 0;
+function approve(toolName, input, toolUseId) {
+  const id = `req_${++asked}`;
+  emit({ type: "control_request", request_id: id, request: { subtype: "can_use_tool", tool_name: toolName, input, tool_use_id: toolUseId } });
+  return new Promise((resolve) => approvals.set(id, resolve));
+}
+
+emit({ type: "system", subtype: "init", session_id: sessionId, cwd: process.cwd(), model: "fake-model", permissionMode: arg("--permission-mode") || "default", tools: ["Write"], argv });
+
+let turn = 0, busy = Promise.resolve();
+async function handle(text) {
+  const t = ++turn;
+  const started = Date.now();
+  emit({ type: "assistant", session_id: sessionId, message: { id: `msg_${t}a`, role: "assistant", model: "fake-model", content: [{ type: "text", text: `Fake reply ${t}: ${text}` }] } });
+  if (/ask2? e2e/.test(text)) {
+    const questions = [{ question: "Pick a color?", header: "Color", multiSelect: false, options: [{ label: "Blue", description: "Calm" }, { label: "Red", description: "Loud" }] }];
+    if (/ask2 e2e/.test(text)) questions.push({ question: "Which sizes?", header: "Size", multiSelect: true, options: [{ label: "Small", description: "S" }, { label: "Large", description: "L" }] });
+    const askId = `toolu_ask_${t}`;
+    emit({ type: "assistant", session_id: sessionId, message: { id: `msg_${t}q`, role: "assistant", model: "fake-model", content: [{ type: "tool_use", id: askId, name: "AskUserQuestion", input: { questions } }] } });
+    const d = await approve("AskUserQuestion", { questions }, askId);
+    const answers = d.updatedInput?.answers ?? {};
+    const note = d.behavior === "allow" ? "User has answered: " + Object.entries(answers).map(([q, a]) => `"${q}"="${a}"`).join(", ") : d.message || "denied";
+    emit({ type: "user", session_id: sessionId, message: { role: "user", content: [{ type: "tool_result", tool_use_id: askId, content: note, is_error: d.behavior !== "allow" }] } });
+    emit({ type: "assistant", session_id: sessionId, message: { id: `msg_${t}r`, role: "assistant", model: "fake-model", content: [{ type: "text", text: `Got it: ${note}` }] } });
+    emit({ type: "result", subtype: "success", is_error: false, session_id: sessionId, duration_ms: Date.now() - started, total_cost_usd: 0.0123, result: `Fake reply ${t}`, usage: { input_tokens: 1200, output_tokens: 345 } });
+    return;
+  }
+  const file = path.join(process.cwd(), `fake-${t}.txt`);
+  const input = { file_path: file, content: `hello from turn ${t}\n` };
+  const toolId = `toolu_fake_${t}`;
+  emit({ type: "assistant", session_id: sessionId, message: { id: `msg_${t}b`, role: "assistant", model: "fake-model", content: [{ type: "tool_use", id: toolId, name: "Write", input }] } });
+  let allowed = true, note = `File created successfully at: ${file}`;
+  if (arg("--permission-prompt-tool") === "stdio" && !["bypassPermissions", "acceptEdits"].includes(arg("--permission-mode"))) {
+    const d = await approve("Write", input, toolId);
+    if (d.behavior !== "allow") { allowed = false; note = d.message || "denied"; }
+  }
+  if (allowed) fs.writeFileSync(file, input.content);
+  emit({ type: "user", session_id: sessionId, message: { role: "user", content: [{ type: "tool_result", tool_use_id: toolId, content: note, is_error: !allowed }] } });
+  await sleep(50 + Number(text.match(/SLOW:(\d+)/)?.[1] ?? 0));
+  emit({ type: "result", subtype: "success", is_error: false, session_id: sessionId, duration_ms: Date.now() - started, total_cost_usd: 0.0123, result: `Fake reply ${t}`, usage: { input_tokens: 1200, output_tokens: 345 } });
+}
+
+readline.createInterface({ input: process.stdin }).on("line", (l) => {
+  let m; try { m = JSON.parse(l); } catch { return; }
+  if (m.type === "control_response") { const r = m.response ?? {}; approvals.get(r.request_id)?.(r.response ?? { behavior: "deny", message: r.error }); approvals.delete(r.request_id); return; }
+  if (m.type !== "user") return;
+  const c = m.message?.content;
+  const text = typeof c === "string" ? c : (c || []).filter((p) => p.type === "text").map((p) => p.text).join("\n");
+  busy = busy.then(() => handle(text)).catch((e) => emit({ type: "result", subtype: "error", is_error: true, session_id: sessionId, result: String(e.message) }));
+});
+process.stdin.on("end", () => busy.then(() => process.exit(0)));
+process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));

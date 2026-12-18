@@ -1,0 +1,1 @@
+ALTER TABLE memories ADD COLUMN cli_name TEXT NOT NULL DEFAULT '';

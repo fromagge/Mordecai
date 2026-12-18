@@ -1,0 +1,32 @@
+auto_update = true # update from the hub when sessions are idle
+idle_timeout = "30m" # Reap idle Claude processes; input resumes the conversation.
+hub_url = "ws://127.0.0.1:7777/node"
+node_id = "laptop"
+token = "REPLACE_WITH_SAME_RANDOM_SECRET_AS_HUB"
+allowed_roots = ["~/projects"]
+
+[[agents]]
+name = "claude"
+kind = "claude"
+bin = "claude"
+
+[[agents]]
+name = "claude-team"
+kind = "claude"
+bin = "claude"
+env = { CLAUDE_CONFIG_DIR = "~/.claude-team" }
+
+[[agents]]
+name = "copilot"
+kind = "copilot"
+bin = "copilot"
+
+# Optional Jira integration; the token stays on this laptop.
+# Create the token file and chmod 600 it before enabling this section.
+# [jira]
+# base_url = "https://acme.atlassian.net"
+# email = "me@acme.com"
+# token_file = "~/.config/switchboard/jira-token"
+# Alternatively, omit email/token_file and use a netrc file (also chmod 600):
+# netrc_file = "~/.config/jira/netrc"
+# default_jql = "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC"

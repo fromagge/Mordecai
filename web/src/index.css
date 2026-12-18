@@ -1,0 +1,2004 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("/fonts/TT_Hoves_Pro_Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("/fonts/TT_Hoves_Pro_Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("/fonts/TT_Hoves_Pro_Medium.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+/* Latin subsets (~30 KB instead of ~75 KB each); declared last so they win for these characters, and the full files above only download for anything else. */
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("/fonts/TT_Hoves_Pro_Light.latin.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2190-2199, U+2212, U+2215, U+2713, U+2717, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("/fonts/TT_Hoves_Pro_Regular.latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2190-2199, U+2212, U+2215, U+2713, U+2717, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("/fonts/TT_Hoves_Pro_Medium.latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2190-2199, U+2212, U+2215, U+2713, U+2717, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    font-size: 120%;
+    -webkit-text-size-adjust: none;
+    -moz-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  /* A phone is ~360 CSS px wide, so the 20% desktop bump makes everything look magnified. */
+  @media (max-width: 768px) {
+    html {
+      font-size: 100%;
+    }
+  }
+  /* The nav drawer is the one thing that wants the old, larger size on a phone. */
+  *,
+  ::after,
+  ::before {
+    border-color: theme("colors.line");
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  /* Dark native UI: select popups, pickers, date inputs and scrollbars follow the theme. */
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
+    overscroll-behavior-y: none;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: theme("colors.ink.4");
+  }
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid rgba(162, 119, 255, 0.55);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: rgba(162, 119, 255, 0.35);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+    background-clip: content-box;
+    border: 3px solid transparent;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  kbd {
+    @apply font-mono;
+  }
+  /* Native controls in the app's look: dark dropdown with a chevron, accent checkboxes. */
+  select:not(.appearance-none) {
+    appearance: none;
+    padding-right: 1.75rem;
+    background-repeat: no-repeat;
+    background-position: right 0.55rem center;
+    background-size: 0.7rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237c7c86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+  }
+  select option {
+    background: theme("colors.overlay");
+    color: theme("colors.ink.DEFAULT");
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: theme("colors.accent.DEFAULT");
+  }
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em) !important;
+    }
+    /* Android, no iOS zoom guard needed: the composer matches the transcript text. */
+    textarea.composer-input {
+      font-size: 0.75rem !important;
+    }
+    input.inline-answer {
+      font-size: 0.8125rem !important;
+    }
+    /* The todo add box keeps the list's text size instead of the 16px default. */
+    input.todo-add {
+      font-size: 0.875rem !important;
+    }
+    textarea.todo-add {
+      font-size: 0.75rem !important;
+    }
+    input.model-other,
+    input.md-table-filter,
+    select.md-group-select,
+    select.quiet-field {
+      font-size: 0.75rem !important;
+    }
+    /* Context panel fields match the 12px rows around them. */
+    .ctx-panel :is(input, textarea, select) {
+      font-size: 0.75rem !important;
+    }
+    button,
+    select,
+    a.icon-btn {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    /* Table toolbar: 40px search and group select on touch, the clear button inside the box. */
+    .md-sheet-search,
+    select.md-group-select {
+      min-height: 40px;
+    }
+    .md-sheet-clear {
+      margin-right: -0.6rem;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-7 shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-xs font-medium text-ink transition-colors hover:border-white/20 hover:bg-white/[0.07] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-sm {
+    @apply h-6 gap-1 px-2 text-2xs;
+  }
+  .btn-primary {
+    @apply border-transparent bg-ink text-canvas hover:border-transparent hover:bg-white;
+  }
+  .btn-accent {
+    @apply border-transparent bg-accent text-white hover:border-transparent hover:bg-accent-hover;
+  }
+  .btn-danger {
+    @apply border-err/25 bg-err/[0.06] text-err hover:border-err/40 hover:bg-err/15;
+  }
+  .btn-danger-solid {
+    @apply border-transparent bg-err text-white hover:border-transparent hover:bg-err;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-ink-2 hover:border-transparent hover:bg-white/[0.06] hover:text-ink;
+  }
+  .text-btn {
+    @apply text-ink-3 transition-colors hover:text-ink-2;
+  }
+  .icon-btn {
+    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-ink-3 transition-colors hover:bg-white/[0.07] hover:text-ink disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line-strong bg-black/20 px-2.5 py-1.5 text-sm text-ink outline-none transition-colors hover:border-white/20 focus:border-accent/60 focus:ring-2 focus:ring-accent/15 disabled:opacity-50;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-ink-2;
+  }
+
+  .pill,
+  .badge {
+    @apply inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-line-strong bg-white/[0.03] px-2 text-2xs text-ink-2;
+  }
+  .pill-ok {
+    @apply border-ok/25 bg-ok/10 text-ok;
+  }
+  .pill-warn {
+    @apply border-warn/30 bg-warn/10 text-warn;
+  }
+  .pill-err {
+    @apply border-err/25 bg-err/10 text-err;
+  }
+  .pill-info {
+    @apply border-info/25 bg-info/10 text-info;
+  }
+  .pill-accent {
+    @apply border-accent/30 bg-accent/10 text-accent-hover;
+  }
+  .pill-muted {
+    @apply border-white/[0.06] bg-transparent text-ink-3;
+  }
+  .chip {
+    @apply inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded px-1.5 font-mono text-2xs;
+  }
+  .kbd {
+    @apply inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded border border-line-strong bg-white/[0.03] px-1 font-mono text-3xs text-ink-2;
+  }
+  .count {
+    @apply inline-flex h-4 min-w-[1rem] shrink-0 items-center justify-center rounded-full px-1 text-3xs font-medium leading-none tabular-nums;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-panel shadow-card;
+  }
+  .card-header {
+    @apply flex min-h-[2.5rem] items-center gap-2 border-b border-white/[0.05] px-4 py-2;
+  }
+  .section-title {
+    @apply text-2xs font-medium uppercase tracking-[0.08em] text-ink-3;
+  }
+  .section-heading {
+    @apply font-hoves text-lg font-normal tracking-tight text-ink;
+  }
+  .page {
+    @apply mx-auto w-full max-w-[68rem] space-y-5 px-6 py-6 max-md:px-3 max-md:py-4;
+  }
+  .page-title {
+    @apply font-hoves text-xl font-normal tracking-tight text-ink;
+  }
+
+  .list-row {
+    @apply relative flex h-row min-w-0 items-center gap-2 rounded-md px-2 text-sm text-ink-2 transition-colors hover:bg-white/[0.04];
+  }
+  .list-row[data-active="true"],
+  .list-row[aria-current="page"] {
+    @apply bg-white/[0.07] text-white;
+  }
+  .list-row[aria-selected="true"] {
+    @apply bg-accent/15 text-ink;
+  }
+
+  .skeleton {
+    @apply rounded bg-[linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.07),rgba(255,255,255,0.03))] bg-[length:200%_100%] animate-shimmer;
+  }
+
+  @media (pointer: coarse) {
+    .btn {
+      min-height: 2.5rem;
+    }
+    .icon-btn {
+      min-height: 2.25rem;
+      min-width: 2.25rem;
+    }
+    .list-row {
+      min-height: 2.5rem;
+    }
+    .hover-reveal {
+      opacity: 1 !important;
+      display: flex !important;
+    }
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6d6d6d;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-built_in {
+  color: #a277ff;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-addition {
+  color: #61ffca;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #ffca85;
+}
+.hljs-title,
+.hljs-section,
+.hljs-function {
+  color: #ffca85;
+}
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #82e2ff;
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-name {
+  color: #f694ff;
+}
+.hljs-deletion {
+  color: #ff6767;
+}
+
+.xterm {
+  height: 100%;
+  padding: 6px 8px;
+}
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jira-detail {
+  container-type: inline-size;
+}
+@container (min-width: 680px) {
+  .jira-detail-columns {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}
+@container (min-width: 1100px) {
+  .jira-detail-columns {
+    grid-template-columns: minmax(0, 2fr) minmax(21rem, 1fr);
+    column-gap: 4rem;
+  }
+}
+
+@media (max-width: 900px) {
+  textarea.composer-input {
+    font-family: "JetBrains Mono", "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+  }
+}
+.transcript {
+  font-family: "JetBrains Mono", "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.md-transcript {
+  font-size: inherit;
+  line-height: 1.6;
+  color: theme("colors.ink.DEFAULT");
+}
+.md-transcript > :first-child {
+  margin-top: 0;
+}
+.md-transcript > :last-child {
+  margin-bottom: 0;
+}
+.md-transcript p {
+  margin: 0.35em 0;
+  line-height: 1.6;
+}
+.md-transcript :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: theme("colors.ink.DEFAULT");
+  margin: 0.9em 0 0.3em;
+  letter-spacing: 0;
+}
+.md-transcript h1 {
+  color: #fff;
+}
+.md-transcript :is(ul, ol) {
+  margin: 0.35em 0;
+  padding-left: 1.4em;
+}
+.md-transcript li {
+  margin: 0.1em 0;
+  padding-left: 0.2em;
+}
+.md-transcript .recipe-card :is(ul, ol, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-transcript li > p {
+  margin: 0.1em 0;
+}
+.md-transcript ul > li::marker {
+  content: "▪  ";
+  color: theme("colors.ink.3");
+  font-size: 0.9em;
+}
+.md-transcript ol > li::marker {
+  color: theme("colors.ink.3");
+}
+.md-transcript strong {
+  color: theme("colors.ink.DEFAULT");
+  font-weight: 700;
+}
+.md-transcript a {
+  color: theme("colors.accent.hover");
+  text-decoration-color: rgba(162, 119, 255, 0.4);
+  text-underline-offset: 2px;
+}
+.md-transcript blockquote {
+  border-left-color: rgba(255, 255, 255, 0.15);
+  color: theme("colors.ink.2");
+  font-style: normal;
+  margin: 0.5em 0;
+  padding-left: 0.9em;
+}
+.md-transcript blockquote p:first-of-type::before,
+.md-transcript blockquote p:last-of-type::after {
+  content: none;
+}
+.md-transcript hr {
+  margin: 1em 0;
+  border-color: theme("colors.line");
+}
+.md-table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.md-table :is(th, td) {
+  border: 1px solid theme("colors.line-strong");
+  padding: 0.25em 0.6em;
+  text-align: left;
+  vertical-align: top;
+  /* Never split words inside cells; the wrapper scrolls sideways instead. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.md-table th {
+  white-space: nowrap;
+  color: theme("colors.ink.DEFAULT");
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+}
+/* Markdown tables as a panel, like the Jira list: a toolbar (filter, group by), a tinted header,
+   divided rows and full-width group rows. :where() keeps this low so Jira and GitHub themes can
+   still restyle their own tables. */
+:where(.md-sheet) {
+  overflow: hidden;
+  border: 1px solid theme("colors.line");
+  border-radius: 0.5rem;
+  background: theme("colors.panel");
+}
+.md-sheet-scroll {
+  overflow-x: auto;
+  --fade: 2rem;
+}
+.md-sheet-scroll[data-right="true"] {
+  mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+}
+.md-sheet-scroll[data-left="true"] {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+}
+.md-sheet-scroll[data-left="true"][data-right="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent
+  );
+}
+:where(.md-sheet) .md-table {
+  width: 100%;
+}
+:where(.md-sheet) .md-table :is(th, td) {
+  border: 0;
+  border-top: 1px solid theme("colors.line");
+  padding: 0.55em 0.85em;
+  max-width: 32ch;
+  background: transparent;
+  vertical-align: top;
+}
+:where(.md-sheet) .md-table thead th {
+  border-top: 0;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  font-family: theme("fontFamily.sans");
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: theme("colors.ink.3");
+  vertical-align: middle;
+}
+:where(.md-sheet) .md-table thead {
+  background: rgba(255, 255, 255, 0.03);
+}
+:where(.md-sheet) .md-table thead tr + tr th {
+  border-top: 0;
+}
+:where(.md-sheet) .md-table tbody tr:not(.md-group):hover :is(th, td) {
+  background: rgba(255, 255, 255, 0.025);
+}
+:where(.md-sheet) .md-table .md-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+:where(.md-sheet) .md-table .md-nw {
+  white-space: nowrap;
+}
+/* Long cells keep a readable measure; the table scrolls sideways instead of stacking words. */
+:where(.md-sheet) .md-table tbody td:not(.md-nw) {
+  min-width: 26ch;
+}
+:where(.md-sheet) .md-table td.md-sorted {
+  background: rgba(162, 119, 255, 0.05);
+}
+:where(.md-sheet) .md-table tbody tr:hover td.md-sorted {
+  background: rgba(162, 119, 255, 0.08);
+}
+/* The grouped column is already said by its group row, so its cells step back. */
+:where(.md-sheet) .md-table td.md-grouped {
+  color: theme("colors.ink.4");
+}
+.md-th-sort {
+  cursor: pointer;
+  user-select: none;
+  transition: color 120ms;
+}
+.md-th-sort:hover,
+.md-th-sort.md-sorted {
+  color: theme("colors.ink.DEFAULT") !important;
+}
+.md-th-sort:focus-visible {
+  outline: 1px solid theme("colors.accent.DEFAULT");
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+.md-th-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.md-th-sort.md-num .md-th-label {
+  flex-direction: row-reverse;
+}
+.md-th-arrow {
+  flex-shrink: 0;
+  opacity: 0;
+  color: theme("colors.ink.4");
+  transition: opacity 120ms;
+}
+.md-th-sort:hover .md-th-arrow {
+  opacity: 1;
+}
+.md-th-sort.md-sorted .md-th-arrow {
+  opacity: 1;
+  color: theme("colors.accent.DEFAULT");
+}
+/* Group rows: the Jira list's section rows, with a count and a fold. */
+:where(.md-sheet) .md-table tr.md-group {
+  background: rgba(255, 255, 255, 0.045);
+}
+:where(.md-sheet) .md-table tr.md-group td {
+  padding: 0;
+}
+.md-group-toggle {
+  position: sticky;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85em 0.4rem 0.6em;
+  font-family: theme("fontFamily.sans");
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: theme("colors.ink.2");
+}
+.md-group-toggle:hover {
+  color: theme("colors.ink.DEFAULT");
+}
+.md-group-toggle:focus-visible {
+  outline: 1px solid theme("colors.accent.DEFAULT");
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+.md-group-chevron {
+  color: theme("colors.ink.4");
+  transition: transform 120ms;
+}
+.md-group-count {
+  font-weight: 400;
+  color: theme("colors.ink.4");
+  font-variant-numeric: tabular-nums;
+}
+/* Toolbar: the Jira page's search box and Group by select, sized down for a chat message. */
+.md-sheet-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid theme("colors.line");
+  font-family: theme("fontFamily.sans");
+  font-size: 0.75rem;
+  color: theme("colors.ink.3");
+}
+.md-sheet-search {
+  display: flex;
+  flex: 0 1 15rem;
+  min-width: 0;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid theme("colors.line-strong");
+  border-radius: 0.375rem;
+  background: rgba(0, 0, 0, 0.2);
+  color: theme("colors.ink.4");
+  cursor: text;
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+}
+.md-sheet-search:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.md-sheet-search:focus-within {
+  border-color: rgba(162, 119, 255, 0.6);
+  box-shadow: 0 0 0 2px rgba(162, 119, 255, 0.15);
+}
+.md-table-filter {
+  min-width: 0;
+  flex: 1 1 0;
+  background: transparent;
+  outline: none;
+  font-size: 0.75rem;
+  color: theme("colors.ink.DEFAULT");
+}
+.md-table-filter::placeholder {
+  color: theme("colors.ink.4");
+}
+.md-sheet-clear {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: -0.25rem;
+  border-radius: 0.25rem;
+  color: theme("colors.ink.3");
+}
+.md-sheet-clear:hover {
+  color: theme("colors.ink.DEFAULT");
+}
+.md-sheet-count {
+  flex-shrink: 0;
+  color: theme("colors.amber.400");
+  font-variant-numeric: tabular-nums;
+}
+.md-sheet-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  color: theme("colors.ink.4");
+}
+.md-group-select {
+  height: 1.75rem;
+  max-width: 10rem;
+  padding: 0 1.6rem 0 0.5rem;
+  border: 1px solid theme("colors.line-strong");
+  border-radius: 0.375rem;
+  background: rgba(0, 0, 0, 0.2)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9aa6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 0.45rem center;
+  appearance: none;
+  font-size: 0.75rem;
+  color: theme("colors.ink.DEFAULT");
+  outline: none;
+  cursor: pointer;
+}
+.md-group-select:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.md-group-select:focus-visible {
+  border-color: rgba(162, 119, 255, 0.6);
+  box-shadow: 0 0 0 2px rgba(162, 119, 255, 0.15);
+}
+.md-empty {
+  padding: 1.25em 0.85em !important;
+  font-family: theme("fontFamily.sans");
+  font-size: 0.75rem;
+  color: theme("colors.ink.3");
+}
+.md-empty-clear {
+  color: theme("colors.accent.DEFAULT");
+}
+.md-empty-clear:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-th-sort,
+  .md-th-arrow,
+  .md-group-chevron,
+  .md-sheet-search {
+    transition: none;
+  }
+}
+.transcript-thinking > summary {
+  list-style: none;
+}
+.transcript-thinking > summary::-webkit-details-marker {
+  display: none;
+}
+
+.transcript-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 80px;
+}
+
+/* Slack page: Slack's dark aubergine theme, scoped so the rest of Mordecai keeps its own look. */
+/* Slack, measured from Slack's web client (dark mode, this account's theme) in CSS px.
+   The page runs at 100% (zoom below undoes the app's 120% root), so 1rem = 16px here like Slack. */
+.slack {
+  --sk-frame: #302268;
+  --sk-side: #1d1936;
+  --sk-side-text: rgba(233, 225, 255, 0.8);
+  --sk-side-hover: rgba(250, 244, 255, 0.06);
+  --sk-side-active: #71d18f;
+  --sk-side-active-text: #001205;
+  --sk-main: #1a1d21;
+  --sk-hover: #222529;
+  --sk-raised: #222529;
+  --sk-line: rgba(232, 232, 232, 0.13);
+  --sk-text: #d1d2d3;
+  --sk-strong: #f8f8f8;
+  --sk-muted: #ababad;
+  --sk-link: #2ba5ce;
+  --sk-badge: #cd2553;
+  --sk-green: #007a5a;
+  --sk-red: #e0245e;
+  font-family:
+    Lato, "Slack-Lato", "Helvetica Neue", Helvetica, "Segoe UI", Tahoma, Arial, sans-serif;
+  font-feature-settings: normal;
+  color: var(--sk-text);
+}
+/* Sidebar rows: 28px, 15px Lato; unread rows heavy and white; the open one in the theme's highlight. */
+.slack .sk-row {
+  @apply relative flex h-[1.75rem] min-w-0 items-center gap-2 rounded-md pl-4 pr-2 text-left text-[0.9375rem] transition-colors;
+  color: var(--sk-side-text);
+}
+.slack .sk-row:hover {
+  background: var(--sk-side-hover);
+}
+.slack .sk-row[data-unread="true"] {
+  font-weight: 900;
+  color: var(--sk-side-strong, #f8f8f8);
+}
+.slack .sk-row[data-active="true"] {
+  background: var(--sk-side-active);
+  color: var(--sk-side-active-text);
+  font-weight: 900;
+}
+.slack .sk-row[data-active="true"] svg {
+  color: var(--sk-side-active-text);
+}
+.slack .sk-badge {
+  @apply inline-flex h-[1.125rem] min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold leading-none text-white tabular-nums;
+  background: var(--sk-badge);
+}
+.slack .sk-icon-btn {
+  @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-40;
+  color: var(--sk-muted);
+}
+.slack .sk-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sk-strong);
+}
+/* Message text 15/22; names 900; times 12px muted. */
+.slack .sk-msg {
+  font-size: 0.9375rem;
+  line-height: 1.46668;
+  /* The self-hosted Lato's space is only 0.2em wide (Helvetica's is 0.28em), which makes words run
+     together; widen it back. */
+  word-spacing: 0.07em;
+}
+.slack .sk-link {
+  color: var(--sk-link);
+}
+.slack .sk-link:hover {
+  text-decoration: underline;
+}
+.slack .sk-mention {
+  @apply rounded-[3px] px-[2px] py-[1px];
+  color: var(--sk-link);
+  background: rgba(3, 102, 150, 0.25);
+}
+.slack .sk-mention-me {
+  @apply rounded-[3px] px-[2px] py-[1px];
+  color: #f2c744;
+  background: rgba(242, 199, 68, 0.15);
+}
+/* Message-area roles; dark values above are Slack's dark mode, these its light mode. Sidebar colors come from the user's theme (lib/slackTheme). */
+.slack {
+  --sk-text2: #b9babd;
+  --sk-faint: #9a9b9e;
+  --sk-label: rgba(232, 232, 232, 0.7);
+  --sk-tint: rgba(248, 248, 248, 0.06);
+  --sk-tint2: rgba(255, 255, 255, 0.1);
+  --sk-outline: rgba(232, 232, 232, 0.25);
+  --sk-open: #2f1e00;
+  --sk-editing: #2f1e00;
+  --sk-pop: #222529;
+  --sk-badge-text: #fff;
+  color-scheme: dark;
+}
+.slack[data-mode="light"] {
+  --sk-main: #ffffff;
+  --sk-hover: #f8f8f8;
+  --sk-raised: #ffffff;
+  --sk-line: rgba(29, 28, 29, 0.13);
+  --sk-text: #1d1c1d;
+  --sk-strong: #1d1c1d;
+  --sk-muted: #616061;
+  --sk-text2: #454245;
+  --sk-faint: #696969;
+  --sk-link: #1264a3;
+  --sk-label: rgba(29, 28, 29, 0.7);
+  --sk-tint: rgba(29, 28, 29, 0.06);
+  --sk-tint2: rgba(29, 28, 29, 0.1);
+  --sk-outline: rgba(29, 28, 29, 0.3);
+  --sk-open: #fef9ed;
+  --sk-editing: #fef9ed;
+  --sk-pop: #ffffff;
+  color-scheme: light;
+}
+.slack[data-mode="light"] .sk-mention {
+  background: rgba(29, 155, 209, 0.1);
+  color: #1264a3;
+}
+.slack[data-mode="light"] .sk-mention-me {
+  background: rgba(242, 199, 68, 0.4);
+  color: #1d1c1d;
+}
+.slack .sk-badge {
+  color: var(--sk-badge-text);
+}
+.slack .sk-chip {
+  color: var(--chip-fg);
+  background: var(--chip-bg);
+}
+.slack[data-mode="light"] .sk-chip {
+  color: var(--chip-fg-l);
+  background: var(--chip-bg-l);
+}
+.slack .sk-search {
+  background: rgba(16, 18, 20, 0.6);
+  border-color: rgba(250, 244, 255, 0.22);
+}
+.slack[data-mode="light"] .sk-search {
+  background: #fff;
+  border-color: rgba(29, 28, 29, 0.3);
+}
+@media (pointer: fine), (max-width: 768px) {
+  .slack {
+    zoom: 0.8333;
+  }
+}
+@media (pointer: coarse) {
+  .slack .sk-row {
+    min-height: 2.5rem;
+  }
+}
+
+/* Slack on phones (the Slack page's mobile layout, <=768px; 1rem = 1 real px here because of the
+   zoom above): bigger, easier to read text and rows, and panes that slide in and out. */
+@media (max-width: 768px) {
+  .slack .sk-msg {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .slack .sk-msg time {
+    font-size: 0.8125rem;
+  }
+  .slack .sk-row {
+    height: auto;
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+  .slack .sk-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .slack .sk-avatar-col {
+    width: 2.5rem;
+  }
+  /* Idle composer: one compact row (text, emoji, send). Focus or text brings back the rest. */
+  .slack .sk-composer[data-idle="true"]:not(:focus-within) {
+    display: flex;
+    align-items: center;
+  }
+  .slack .sk-composer[data-idle="true"]:not(:focus-within) textarea {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .slack .sk-composer[data-idle="true"]:not(:focus-within) .sk-cbar {
+    padding-bottom: 0;
+    padding-right: 0.25rem;
+    flex-shrink: 0;
+  }
+  .slack .sk-composer[data-idle="true"]:not(:focus-within) .sk-aa,
+  .slack .sk-composer[data-idle="true"]:not(:focus-within) .sk-also {
+    display: none;
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .slack .sk-pane {
+    animation: sk-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* The pane beneath a thread stays painted while the thread slides over it. */
+  .slack .sk-pane.sk-under {
+    animation: sk-under 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slack .sk-pane.invisible {
+    transition: visibility 0s linear 0.32s;
+  }
+}
+@keyframes sk-in {
+  from {
+    transform: translateX(100%);
+    box-shadow: -10px 0 28px rgba(0, 0, 0, 0.3);
+  }
+}
+@keyframes sk-under {
+  from {
+    transform: none;
+    filter: none;
+  }
+  to {
+    transform: translateX(-25%);
+    filter: brightness(0.85);
+  }
+}
+
+/* Phone context sheet: slides up over a fading backdrop, and back down on close. */
+@media (prefers-reduced-motion: no-preference) {
+  .ctx-sheet {
+    animation: ctx-sheet-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ctx-sheet[data-leaving] {
+    animation: ctx-sheet-out 0.24s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+  }
+  .ctx-backdrop {
+    animation: fade-in 0.3s ease-out;
+  }
+  .ctx-backdrop[data-leaving] {
+    animation: fade-out 0.24s ease-in forwards;
+  }
+}
+/* Phone catch-up card: a bottom sheet over a dim backdrop, same curve as the tap transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  .catchup-sheet {
+    animation: ctx-sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .catchup-sheet[data-leaving] {
+    animation: ctx-sheet-out 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .catchup-backdrop {
+    animation: fade-in 0.26s ease-out;
+  }
+  .catchup-backdrop[data-leaving] {
+    animation: fade-out 0.26s ease-in forwards;
+  }
+}
+@keyframes ctx-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ctx-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Jira board and backlog: Jira's dark theme, scoped to those views. */
+.jira {
+  --jr-bg: #1f1f21;
+  --jr-col: #2b2c2f;
+  --jr-section: #303134;
+  --jr-card: #242528;
+  --jr-card-hover: #292a2e;
+  --jr-hover: rgba(255, 255, 255, 0.04);
+  --jr-line: rgba(206, 206, 217, 0.14);
+  --jr-input: rgba(206, 206, 217, 0.3);
+  --jr-pop: #2b2c2f;
+  --jr-text: #cecfd2;
+  --jr-strong: #cecfd2;
+  --jr-muted: #a9abaf;
+  --jr-link: #669df1;
+  --jr-flag: rgba(232, 86, 72, 0.12);
+  --jr-sel: #1c2b42;
+  font-family:
+    "Atlassian Sans",
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Ubuntu,
+    "Helvetica Neue",
+    sans-serif;
+  font-feature-settings: normal;
+  color: var(--jr-text);
+  background: var(--jr-bg);
+}
+.jira .jr-btn {
+  @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors;
+  border-color: rgba(206, 206, 217, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--jr-strong);
+}
+.jira .jr-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(206, 206, 217, 0.2);
+}
+.jira .jr-btn:focus-visible {
+  outline: 2px solid rgba(87, 157, 255, 0.6);
+  outline-offset: 1px;
+}
+.jira .jr-btn svg {
+  color: var(--jr-muted);
+}
+.jira .jr-btn[data-on="true"] {
+  border-color: var(--jr-link);
+  background: var(--jr-sel);
+  color: #8fb8f6;
+}
+.jira .jr-pop {
+  @apply rounded-xl border p-1.5 shadow-pop;
+  border-color: rgba(206, 206, 217, 0.14);
+  background: var(--jr-pop);
+}
+.jira .jr-option {
+  @apply flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors;
+  color: var(--jr-strong);
+}
+.jira .jr-option:hover,
+.jira .jr-option[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.07);
+}
+.jira .jr-count {
+  @apply inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full px-1 text-3xs font-bold;
+  background: var(--jr-link);
+  color: #1f1f21;
+}
+.jira .jr-points {
+  @apply inline-flex h-[1.1rem] min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1 text-3xs font-semibold tabular-nums;
+  background: rgba(206, 206, 217, 0.14);
+  color: var(--jr-strong);
+}
+.jira .jr-link {
+  color: var(--jr-link);
+}
+.jira .jr-link:hover {
+  text-decoration: underline;
+}
+/* Status buttons in rows: Jira's 20px lozenge buttons, 12px text, tinted by category (measured). */
+.jira .jr-status {
+  @apply inline-flex h-5 max-w-[9rem] shrink-0 items-center gap-0.5 rounded border px-1 text-xs font-normal leading-4;
+}
+.jira .jr-status[data-cat="new"] {
+  border-color: rgba(227, 228, 242, 0.12);
+  background: rgba(206, 206, 217, 0.07);
+  color: #cecfd2;
+}
+.jira .jr-status[data-cat="indeterminate"] {
+  border-color: #1558bc;
+  background: #123263;
+  color: #cfe1fd;
+}
+.jira .jr-status[data-cat="done"] {
+  border-color: #4c6b1f;
+  background: #37471f;
+  color: #d3f1a7;
+}
+/* Jira's issue view: the renderer document (description, comments) and the Details panel, measured from Jira Cloud. */
+.jira .jr-doc {
+  color: var(--jr-text);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+.jira .jr-doc :where(p, li) {
+  margin: 0;
+  line-height: 1.5rem;
+}
+.jira .jr-doc p + p,
+.jira .jr-doc :where(ul, ol, pre, blockquote, table) + p {
+  margin-top: 0.75rem;
+}
+.jira .jr-doc :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  color: var(--jr-text);
+  letter-spacing: 0;
+  margin: 0;
+}
+.jira .jr-doc h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  margin-top: 2rem;
+}
+.jira .jr-doc h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  margin-top: 1.75rem;
+}
+.jira .jr-doc h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  margin-top: 1.3125rem;
+}
+.jira .jr-doc :where(h4, h5, h6) {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1rem;
+  margin-top: 1.25rem;
+}
+.jira .jr-doc :where(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.75rem;
+}
+.jira .jr-doc > :first-child {
+  margin-top: 0;
+}
+.jira .jr-doc :where(ul, ol) {
+  margin: 0.75rem 0 0;
+  padding-left: 1.5rem;
+}
+.jira .jr-doc ul {
+  list-style: disc;
+}
+.jira .jr-doc ol {
+  list-style: decimal;
+}
+.jira .jr-doc li::marker {
+  color: var(--jr-text);
+}
+.jira .jr-doc li > :where(ul, ol) {
+  margin-top: 0;
+}
+.jira .jr-doc strong {
+  color: var(--jr-text);
+  font-weight: 700;
+}
+.jira .jr-doc a {
+  color: var(--jr-link);
+  text-decoration: none;
+  font-weight: 400;
+}
+.jira .jr-doc a:hover {
+  text-decoration: underline;
+}
+.jira .jr-doc :not(pre) > code {
+  font-family:
+    "Atlassian Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  font-weight: 400;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  background: rgba(206, 206, 217, 0.07);
+  color: var(--jr-text);
+}
+.jira .jr-doc :not(pre) > code::before,
+.jira .jr-doc :not(pre) > code::after {
+  content: none;
+}
+.md-gutter {
+  display: none;
+}
+.jira .jr-doc pre {
+  display: flex;
+  gap: 0.75rem;
+}
+.jira .jr-doc .md-gutter {
+  display: block;
+  flex: none;
+  min-width: 1ch;
+  text-align: right;
+  color: var(--jr-muted);
+  user-select: none;
+  white-space: pre;
+}
+.jira .jr-doc .md-table {
+  width: 100%;
+}
+.jira .jr-doc div:has(> .md-table) {
+  margin-top: 0.75rem;
+}
+.jira .jr-doc pre {
+  border: 0;
+  color: var(--jr-text);
+  margin: 0.75rem 0 0;
+  border-radius: 0.25rem;
+  background: rgba(206, 206, 217, 0.07);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.jira .jr-doc blockquote {
+  margin: 0.75rem 0 0;
+  border-left: 2px solid rgba(227, 228, 242, 0.12);
+  padding: 0 1.25rem 0 1rem;
+  color: var(--jr-text);
+  font-style: normal;
+  font-weight: 400;
+  background: none;
+}
+.jira .jr-doc > blockquote:first-child {
+  margin-top: 0;
+}
+.jira .jr-doc hr {
+  margin: 1.5rem 0;
+  border-color: rgba(227, 228, 242, 0.12);
+}
+.jira .jr-doc table {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+.jira .jr-doc :where(th, td) {
+  border: 1px solid rgba(227, 228, 242, 0.12);
+  padding: 0.5rem 0.625rem;
+}
+.jira .jr-doc th {
+  background: rgba(206, 206, 217, 0.07);
+  font-weight: 600;
+  color: var(--jr-text);
+}
+/* Jira writes issue keys in its UI font, not monospace. */
+.jira-detail .font-mono:not(code) {
+  font-family: inherit;
+}
+.jira .jr-panel {
+  border: 1px solid rgba(227, 228, 242, 0.12);
+  border-radius: 0.5rem;
+}
+.jira .jr-field {
+  display: grid;
+  grid-template-columns: minmax(0, min(12.5rem, 40%)) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  padding: 0.375rem 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.jira .jr-field > dt {
+  padding-top: 0.25rem;
+  font-weight: 500;
+  color: var(--jr-text);
+}
+.jira .jr-field > dd {
+  min-height: 2rem;
+  padding-top: 0.25rem;
+  color: var(--jr-text);
+}
+.jira .jr-tag {
+  @apply inline-flex h-5 items-center rounded border px-[0.1875rem] text-xs leading-4;
+  border-color: #4b4d51;
+  color: var(--jr-text);
+}
+.jira .jr-badge {
+  @apply inline-flex h-4 min-w-[1.5rem] items-center justify-center rounded-sm px-1 text-xs leading-4;
+  background: #4b4d51;
+  color: var(--jr-text);
+}
+/* Jira's lozenges: flat 4px pills, 12px text, tinted by status category. */
+.jira .jr-lozenge {
+  @apply inline-flex h-5 max-w-[12rem] shrink-0 items-center truncate rounded border px-1 text-xs leading-4;
+}
+.jira .jr-lozenge[data-cat="new"] {
+  border-color: rgba(227, 228, 242, 0.12);
+  background: rgba(206, 206, 217, 0.07);
+  color: #cecfd2;
+}
+.jira .jr-lozenge[data-cat="indeterminate"] {
+  border-color: #1558bc;
+  background: #123263;
+  color: #cfe1fd;
+}
+.jira .jr-lozenge[data-cat="done"] {
+  border-color: #4c6b1f;
+  background: #37471f;
+  color: #d3f1a7;
+}
+.jira .jr-tally {
+  @apply inline-flex h-5 min-w-[1.5rem] items-center justify-center rounded-full px-1.5 text-3xs font-bold tabular-nums;
+}
+.jira .jr-tally[data-cat="new"] {
+  background: rgba(206, 206, 217, 0.16);
+  color: var(--jr-strong);
+}
+.jira .jr-tally[data-cat="indeterminate"] {
+  background: #1c3a6b;
+  color: #8fb8f6;
+}
+.jira .jr-tally[data-cat="done"] {
+  background: #164b35;
+  color: #7ee2b8;
+}
+/* Backlog rows give the summary room first and drop secondary columns as the list narrows, like Jira. */
+.jira .jr-rows {
+  container-type: inline-size;
+}
+@container (max-width: 1000px) {
+  .jira .jr-c-version {
+    display: none;
+  }
+}
+@container (max-width: 820px) {
+  .jira .jr-c-epic {
+    display: none;
+  }
+}
+@container (max-width: 620px) {
+  .jira .jr-c-extra {
+    display: none;
+  }
+  .jira .jr-c-key {
+    width: auto;
+  }
+}
+
+/* GitHub pages: GitHub's dark default theme, scoped to the PR list and PR pages. */
+.gh {
+  --gh-bg: #0d1117;
+  --gh-subtle: #151b23;
+  --gh-inset: #010409;
+  --gh-border: #3d444d;
+  --gh-muted-border: #3d444db3;
+  --gh-fg: #f0f6fc;
+  --gh-text: #f0f6fc;
+  --gh-muted: #9198a1;
+  --gh-accent: #4493f8;
+  --gh-open: #3fb950;
+  --gh-open-bg: #238636;
+  --gh-closed: #f85149;
+  --gh-closed-bg: #da3633;
+  --gh-done: #ab7df8;
+  --gh-done-bg: #8957e5;
+  --gh-draft-bg: #656c76;
+  --gh-add-bg: rgba(46, 160, 67, 0.15);
+  --gh-add-num: rgba(63, 185, 80, 0.3);
+  --gh-add-word: rgba(46, 160, 67, 0.4);
+  --gh-del-bg: rgba(248, 81, 73, 0.1);
+  --gh-del-num: rgba(248, 81, 73, 0.3);
+  --gh-hunk-bg: rgba(56, 139, 253, 0.1);
+  --gh-hunk-num: rgba(56, 139, 253, 0.25);
+  /* GitHub's own stacks, no web font: the platform UI font (system Noto Sans on Linux), as github.com renders. */
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  font-feature-settings: normal;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  color: var(--gh-text);
+  background: var(--gh-bg);
+}
+.gh .gh-box {
+  @apply overflow-hidden rounded-md border;
+  border-color: var(--gh-border);
+}
+.gh .gh-box-head {
+  @apply flex min-w-0 items-center gap-2 border-b px-4 py-2.5 text-xs;
+  border-color: var(--gh-border);
+  background: var(--gh-subtle);
+}
+.gh .gh-btn {
+  @apply inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-md border px-3 text-base font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
+  border-color: var(--gh-border);
+  background: #212830;
+  color: var(--gh-fg);
+}
+.gh .gh-btn:hover {
+  background: #262c36;
+  border-color: #656c76;
+}
+.gh .gh-btn-primary {
+  background: var(--gh-open-bg);
+  border-color: rgba(240, 246, 252, 0.1);
+  color: #fff;
+}
+.gh .gh-btn-primary:hover {
+  background: #29903b;
+}
+.gh input[type="radio"] {
+  appearance: none;
+  border: 1px solid #656c76;
+  border-radius: 9999px;
+  background: var(--gh-bg);
+}
+.gh input[type="radio"]:checked {
+  border: 4px solid #1f6feb;
+  background: #fff;
+}
+.gh .gh-btn-primary:disabled {
+  opacity: 1;
+  background: #105823;
+  border-color: #105823;
+  color: rgba(255, 255, 255, 0.4);
+}
+.gh .gh-link {
+  color: var(--gh-accent);
+}
+.gh .gh-link:hover {
+  text-decoration: underline;
+}
+.gh .gh-muted-link {
+  color: var(--gh-muted);
+}
+.gh .gh-muted-link:hover {
+  color: var(--gh-accent);
+}
+.gh .gh-label {
+  @apply inline-block h-5 max-w-full shrink-0 truncate rounded-full border px-[7px] align-middle text-xs font-medium leading-[1.125rem];
+}
+.gh .gh-counter {
+  @apply inline-flex h-[1.125rem] min-w-[1.25rem] items-center justify-center rounded-full px-1.5 text-xs font-medium leading-[1.125rem];
+  background: rgba(101, 108, 118, 0.2);
+  color: var(--gh-fg);
+}
+.gh .gh-input {
+  @apply h-8 rounded-md border px-3 text-xs outline-none;
+  border-color: var(--gh-border);
+  background: var(--gh-bg);
+  color: var(--gh-fg);
+}
+.gh .gh-input:focus-within,
+.gh .gh-input:focus {
+  border-color: var(--gh-accent);
+  box-shadow: inset 0 0 0 1px var(--gh-accent);
+}
+.gh .gh-state {
+  @apply inline-flex h-8 items-center gap-1 rounded-full px-3 text-base font-semibold leading-4 text-white;
+}
+.gh .gh-diff {
+  @apply w-full border-collapse text-xs leading-6;
+  tab-size: 4;
+}
+.gh .gh-diff td {
+  @apply align-top;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.gh .gh-diff .num {
+  @apply w-[1%] min-w-[3.25rem] cursor-default select-none whitespace-nowrap px-2.5 text-right;
+  color: var(--gh-muted);
+}
+.gh .gh-diff .code {
+  @apply whitespace-pre-wrap break-all pl-2.5 pr-4;
+  color: var(--gh-fg);
+}
+.gh .gh-diff .code::before {
+  @apply mr-2 inline-block w-2 select-none;
+  content: attr(data-sign);
+}
+.gh .gh-diff tr.add td.code {
+  background: var(--gh-add-bg);
+}
+.gh .gh-diff tr.add td.num {
+  background: var(--gh-add-num);
+  color: var(--gh-fg);
+}
+.gh .gh-diff tr.del td.code {
+  background: var(--gh-del-bg);
+}
+.gh .gh-diff tr.del td.num {
+  background: var(--gh-del-num);
+  color: var(--gh-fg);
+}
+.gh .gh-diff tr.hunk td {
+  background: var(--gh-hunk-bg);
+  color: var(--gh-muted);
+}
+.gh .gh-diff tr.hunk td.num {
+  background: var(--gh-hunk-num);
+}
+.gh .hljs-comment,
+.gh .hljs-quote {
+  color: #9198a1;
+  font-style: normal;
+}
+.gh .hljs-keyword,
+.gh .hljs-selector-tag,
+.gh .hljs-literal,
+.gh .hljs-doctag {
+  color: #ff7b72;
+}
+.gh .hljs-string,
+.gh .hljs-regexp,
+.gh .hljs-addition {
+  color: #a5d6ff;
+}
+.gh .hljs-number,
+.gh .hljs-attr,
+.gh .hljs-attribute,
+.gh .hljs-symbol,
+.gh .hljs-bullet,
+.gh .hljs-meta {
+  color: #79c0ff;
+}
+.gh .hljs-title,
+.gh .hljs-title.function_,
+.gh .hljs-section {
+  color: #d2a8ff;
+}
+.gh .hljs-built_in,
+.gh .hljs-type,
+.gh .hljs-variable,
+.gh .hljs-template-variable,
+.gh .hljs-params,
+.gh .hljs-class .hljs-title {
+  color: #ffa657;
+}
+.gh .hljs-name,
+.gh .hljs-selector-id,
+.gh .hljs-selector-class {
+  color: #7ee787;
+}
+.gh .hljs-deletion {
+  color: #ffa198;
+}
+.gh .gh-diff {
+  font-family:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+}
+.gh .hljs-property {
+  color: #79c0ff;
+}
+.gh,
+.gh .font-sans,
+.gh .prose,
+.gh .prose :is(h1, h2, h3, h4) {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+.gh .gh-mono,
+.gh .prose code,
+.gh .prose pre {
+  font-family:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.gh .prose {
+  color: var(--gh-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.gh .prose :where(h1, h2) {
+  margin: 1.5em 0 1em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--gh-muted-border);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gh-fg);
+}
+.gh .prose h1 {
+  font-size: 2em;
+}
+.gh .prose h2 {
+  font-size: 1.5em;
+}
+.gh .prose h3 {
+  margin: 1.5em 0 1em;
+  font-size: 1.25em;
+  font-weight: 600;
+  color: var(--gh-fg);
+}
+.gh .prose > :first-child {
+  margin-top: 0;
+}
+.gh .prose p {
+  margin: 0 0 1em;
+  line-height: 1.5;
+}
+.gh .prose :where(ul, ol) {
+  margin: 0 0 1em;
+  padding-left: 2em;
+}
+.gh .prose li {
+  margin: 0.25em 0;
+}
+.gh .prose a {
+  color: var(--gh-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.gh .prose a:hover {
+  text-decoration: underline;
+}
+.gh .prose strong {
+  color: var(--gh-fg);
+  font-weight: 600;
+}
+.gh .prose :not(pre) > code {
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  background: rgba(101, 108, 118, 0.2);
+  color: var(--gh-fg);
+  font-size: 85%;
+  font-weight: 400;
+}
+.gh .prose :not(pre) > code::before,
+.gh .prose :not(pre) > code::after {
+  content: none;
+}
+.gh .prose blockquote {
+  border-left: 0.25em solid var(--gh-border);
+  color: var(--gh-muted);
+  font-style: normal;
+  padding: 0 1em;
+}
+/* GitHub's markdown-body blocks: details/summary, tables, code blocks and images, measured from github.com. */
+.gh .gh-md > :not(:last-child),
+.gh .gh-details > :not(summary):not(:last-child) {
+  margin-bottom: 1rem;
+}
+.gh .gh-details > summary {
+  display: list-item;
+  cursor: pointer;
+  color: var(--gh-fg);
+}
+.gh .gh-details > summary .prose,
+.gh .gh-details > summary .prose > p {
+  display: inline;
+  margin: 0;
+}
+.gh .gh-details[open] > summary {
+  margin-bottom: 1rem;
+}
+.gh .prose > :last-child {
+  margin-bottom: 0;
+}
+.gh .gh-alert {
+  padding: 0.5rem 1rem;
+  border-left: 0.25em solid var(--alert);
+  color: var(--gh-fg);
+}
+.gh .gh-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--alert);
+}
+.gh .gh-alert[data-kind="note"] {
+  --alert: #4493f8;
+}
+.gh .gh-alert[data-kind="tip"] {
+  --alert: #3fb950;
+}
+.gh .gh-alert[data-kind="important"] {
+  --alert: #ab7df8;
+}
+.gh .gh-alert[data-kind="warning"] {
+  --alert: #d29922;
+}
+.gh .gh-alert[data-kind="caution"] {
+  --alert: #f85149;
+}
+.gh .gh-bot {
+  @apply inline-flex h-[1.125rem] items-center rounded-full border px-1.5 text-xs font-medium leading-[1.125rem];
+  border-color: var(--gh-border);
+  color: var(--gh-muted);
+}
+.gh .prose .md-table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.gh .prose .md-table :is(th, td) {
+  padding: 0.375rem 0.8125rem;
+  border: 1px solid var(--gh-border);
+  color: var(--gh-fg);
+  vertical-align: top;
+}
+.gh .prose .md-table th {
+  font-weight: 600;
+}
+.gh .prose .md-table tr {
+  background: var(--gh-bg);
+  border-top: 1px solid var(--gh-muted-border);
+}
+.gh .prose .md-table tr:nth-child(2n) {
+  background: var(--gh-subtle);
+}
+.gh .prose div:has(> .md-table) {
+  margin: 0 0 1rem;
+}
+.gh .prose pre,
+.jira .jr-doc pre {
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.gh .prose pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gh-subtle);
+  color: var(--gh-fg);
+  font-size: 85%;
+  line-height: 1.45;
+}
+.gh .prose pre code {
+  font-size: 100%;
+  padding: 0;
+  background: transparent;
+}
+.gh .prose img {
+  display: inline;
+  max-width: 100%;
+  margin: 0;
+}
+.gh .prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+/* GitHub task lists: no bullets, the checkbox hangs in the indent. */
+.gh .prose li:has(> input[type="checkbox"]),
+.gh .prose li:has(> p > input[type="checkbox"]) {
+  list-style: none;
+}
+.gh .prose li input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin: 0 0.35em 0.2em -1.4em;
+  vertical-align: middle;
+  border: 1px solid #656c76;
+  border-radius: 3px;
+  background: var(--gh-bg);
+  opacity: 1;
+}
+.gh .prose li input[type="checkbox"]:checked {
+  border-color: #4493f8;
+  background: #4493f8
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+.gh .prose hr {
+  border-color: var(--gh-muted-border);
+}
+/* The app runs at 120% (html font-size); GitHub pages render at GitHub's own 100% sizes. */
+/* Icons and avatars are sized in px, which the zoom would shrink; scale them back to GitHub's 16px icons / 20px avatars. */
+@media (pointer: fine), (max-width: 768px) {
+  .gh {
+    zoom: 0.8333;
+  }
+  .gh .gh-av,
+  .gh .lucide:not(.gh-av .lucide) {
+    zoom: 1.2;
+  }
+}
+/* Icons and avatars are drawn in px, which the zoom would shrink; scale them back to Jira's 16px icons / 24px avatars. */
+@media (pointer: fine), (max-width: 768px) {
+  .jira {
+    zoom: 0.8333;
+  }
+  .jira .jira {
+    zoom: 1;
+  }
+  .jira svg:not(svg svg, .jr-av svg),
+  .jira .jr-av {
+    zoom: 1.2;
+  }
+}
+
+/* Voice notes: live recording, then the sent note turning into words. */
+.voice-live {
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+.voice-row-in {
+  animation: voice-row-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.voice-bar {
+  transition: background-color 0.12s;
+}
+.voice-bar-wave {
+  animation: voice-wave 1.6s ease-in-out infinite;
+}
+.voice-hint {
+  background: linear-gradient(90deg, #6b6b75 0%, #d8d0ff 50%, #6b6b75 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: voice-shimmer 1.6s linear infinite;
+}
+@keyframes voice-row-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes voice-wave {
+  0%,
+  30%,
+  100% {
+    transform: scaleY(0.8);
+    background-color: #7c7c86;
+    box-shadow: none;
+  }
+  12% {
+    transform: scaleY(1.25);
+    background-color: #c4a8ff;
+    box-shadow: 0 0 8px 1px rgba(162, 119, 255, 0.55);
+  }
+}
+@keyframes voice-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-row-in,
+  .voice-bar-wave,
+  .voice-hint {
+    animation: none;
+  }
+  .voice-hint {
+    color: #8a8a94;
+    background: none;
+  }
+}
+
+/* Premium motion: rolling digits, the drawn success tick, and ease-out expand for details. */
+.roll-digit {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.roll-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll-strip {
+    transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .success-tick-circle,
+  .success-tick-check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: tick-draw 260ms ease-out forwards;
+  }
+  .success-tick-check {
+    animation-duration: 210ms;
+    animation-delay: 260ms;
+  }
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 350ms cubic-bezier(0, 0, 0.2, 1),
+      content-visibility 350ms allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Mount-time expand for cards that render their body only when open: fast first, then slow. */
+.expand-in {
+  display: grid;
+}
+.expand-in > * {
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .expand-in {
+    animation: expand-rows 350ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .expand-in > * {
+    animation: expand-clip 350ms;
+  }
+}
+@keyframes expand-rows {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0.4;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+@keyframes expand-clip {
+  from,
+  to {
+    overflow: hidden;
+  }
+}

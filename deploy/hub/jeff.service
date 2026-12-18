@@ -1,0 +1,24 @@
+[Unit]
+Description=Jeff router model (llama.cpp server, Vulkan GPU)
+After=network.target
+
+[Service]
+User=jeff
+Group=jeff
+SupplementaryGroups=render video
+Environment=LD_LIBRARY_PATH=/opt/jeff/bin
+Environment=HOME=/var/cache/jeff
+Environment=MESA_SHADER_CACHE_DIR=/var/cache/jeff
+CacheDirectory=jeff
+ExecStart=/opt/jeff/bin/llama-server -m /opt/jeff/jeff-q8.gguf --host 127.0.0.1 --port 8095 --embedding --pooling last -c 4096 -np 1 -b 1024 -ub 1024 -ngl 99 -lm none -t 2 --no-webui
+Restart=on-failure
+RestartSec=5
+MemoryMax=600M
+MemorySwapMax=0
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

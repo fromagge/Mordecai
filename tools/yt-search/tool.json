@@ -1,0 +1,6 @@
+{
+  "summary": "Search YouTube (relevance + most viewed this year, no Shorts) and list results as a table",
+  "scope": "shared",
+  "platforms": ["linux", "macos"],
+  "run": "python3 ~/.cache/toolbox/yt-search/yt_search.py \"query\" [-n 15] [--sort mix|relevance|popular|popular-all|date] [--json]"
+}

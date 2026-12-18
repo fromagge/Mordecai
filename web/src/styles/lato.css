@@ -1,0 +1,33 @@
+/* Lato (Slack look), self-hosted from @fontsource/lato (SIL Open Font License, see public/fonts/lato-OFL.txt). */
+/* lato-latin-400-normal */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/lato-latin-400-normal.woff2) format('woff2');
+}
+/* lato-latin-400-italic */
+@font-face {
+  font-family: 'Lato';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/lato-latin-400-italic.woff2) format('woff2');
+}
+/* lato-latin-700-normal */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/lato-latin-700-normal.woff2) format('woff2');
+}
+/* lato-latin-900-normal */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(/fonts/lato-latin-900-normal.woff2) format('woff2');
+}

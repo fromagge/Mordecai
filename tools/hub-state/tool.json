@@ -1,0 +1,9 @@
+{
+  "summary": "Mordecai hub version, node versions and which chats are mid-turn",
+  "scope": "project",
+  "platforms": [
+    "linux"
+  ],
+  "run": "sh ~/.cache/toolbox/hub-state/hub-state.sh [--all]",
+  "project": "6128ed38f642ac19c02b46deeaf01a81"
+}

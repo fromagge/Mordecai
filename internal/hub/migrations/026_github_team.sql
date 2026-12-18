@@ -1,0 +1,1 @@
+ALTER TABLE projects ADD COLUMN github_team TEXT NOT NULL DEFAULT '[]';

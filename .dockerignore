@@ -1,0 +1,10 @@
+.git
+**/node_modules
+web/dist
+bin
+dist
+data
+e2e
+graphify-out
+config/hub.toml
+config/node.toml

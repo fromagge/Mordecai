@@ -1,0 +1,48 @@
+# Mordecai hub for a single machine. The node runs on the host, outside Docker.
+#   cd deploy/docker && cp .env.example .env && docker compose up -d --build
+#   docker compose logs hub      # first run prints the node install command
+# Optional add-ons (profiles):
+#   docker compose --profile voice up -d   # Whisper for voice notes
+#   docker compose --profile jeff up -d    # Jeff router (needs models/jeff-q8.gguf)
+name: mordecai
+
+services:
+  hub:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: mordecai-hub:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${HUB_PORT:-7777}:7777"
+    volumes:
+      - hub-data:/data
+
+  whisper:
+    profiles: [voice]
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        [ -f /models/ggml-${WHISPER_MODEL:-base}.bin ] ||
+        ./models/download-ggml-model.sh ${WHISPER_MODEL:-base} /models &&
+        whisper-server --host 0.0.0.0 --port 8080 -m /models/ggml-${WHISPER_MODEL:-base}.bin
+    volumes:
+      - whisper-models:/models
+
+  jeff:
+    profiles: [jeff]
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command: >-
+      -m /models/jeff-q8.gguf --host 0.0.0.0 --port 8095 --embedding --pooling last
+      -c 4096 -np 1 -b 1024 -ub 1024 -t 4 --no-webui
+    volumes:
+      - ./models:/models:ro
+    mem_limit: 1g
+
+volumes:
+  hub-data:
+  whisper-models:

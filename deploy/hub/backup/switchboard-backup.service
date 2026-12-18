@@ -1,0 +1,8 @@
+[Unit]
+Description=Copy the Mordecai hub's data out of its container
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/switchboard-backup
+Nice=10
+IOSchedulingClass=idle

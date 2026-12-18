@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+#
+# Optional Authentik blueprint for Switchboard. See authentik.md for the manual
+# (UI) steps this automates. Copy to Authentik's blueprints directory (for the
+# docker install: ./blueprints/) and set SWITCHBOARD_OIDC_SECRET in the Authentik
+# server and worker environment. Use the same value in the hub's client secret file.
+#
+# Field names target Authentik 2026.x. If the import reports an unknown field, compare
+# with a provider exported from your instance (Admin -> Customization -> Blueprints).
+version: 1
+metadata:
+  name: Switchboard
+  labels:
+    blueprints.goauthentik.io/instantiate: "true"
+entries:
+  - model: authentik_core.group
+    id: group
+    identifiers:
+      name: switchboard-users
+    attrs: {}
+
+  # Some Authentik versions only emit `groups` from the default `profile` mapping.
+  # A dedicated `groups` scope makes the claim explicit and matches the hub's
+  # default scopes.
+  - model: authentik_providers_oauth2.scopemapping
+    id: scope-groups
+    identifiers:
+      name: "Switchboard: groups"
+    attrs:
+      scope_name: groups
+      description: Names of the groups the user belongs to
+      expression: |
+        return {"groups": [group.name for group in request.user.ak_groups.all()]}
+
+  - model: authentik_providers_oauth2.oauth2provider
+    id: provider
+    identifiers:
+      name: Switchboard
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      client_type: confidential
+      client_id: switchboard
+      client_secret: !Env SWITCHBOARD_OIDC_SECRET
+      redirect_uris:
+        - matching_mode: strict
+          url: https://switchboard.example.com/api/auth/oidc/callback
+      # Blueprint-created providers in Authentik 2026.8 default to EMPTY
+      # grant_types, which makes every token request fail. Set it explicitly.
+      grant_types:
+        - authorization_code
+      # RS256 needs a signing key; HS256 (no key) would sign with the client secret.
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      issuer_mode: per_provider
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [scope_name, openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [scope_name, profile]]
+        - !Find [authentik_providers_oauth2.scopemapping, [scope_name, email]]
+        - !KeyOf scope-groups
+
+  - model: authentik_core.application
+    id: application
+    identifiers:
+      slug: switchboard
+    attrs:
+      name: Switchboard
+      provider: !KeyOf provider
+      meta_launch_url: https://switchboard.example.com/
+      open_in_new_tab: false
+
+  # Only members of switchboard-users can even start the flow.
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf application
+      group: !KeyOf group
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30

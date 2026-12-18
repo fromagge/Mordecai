@@ -1,0 +1,15 @@
+[Unit]
+Description=Scout reverse tunnel: hub 127.0.0.1:9222 (DevTools) and :5999 (screen) -> this node
+After=network-online.target scout-browser.service
+Wants=network-online.target
+
+[Service]
+User=user
+ExecStart=/usr/bin/ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 \
+  -o ServerAliveCountMax=3 -o BatchMode=yes \
+  -R 127.0.0.1:9222:127.0.0.1:9222 -R 127.0.0.1:5999:127.0.0.1:5999 hub
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

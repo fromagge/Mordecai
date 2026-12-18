@@ -1,0 +1,16 @@
+[Unit]
+Description=whisper.cpp server (Vulkan GPU) for Switchboard transcription
+After=network.target
+
+[Service]
+User=whisper
+Group=whisper
+SupplementaryGroups=render video
+Environment=LD_LIBRARY_PATH=/opt/whisper.cpp/build/bin
+ExecStart=/opt/whisper.cpp/build/bin/whisper-server --host 127.0.0.1 --port 8178 -m /opt/whisper.cpp/models/ggml-large-v3-turbo-q5_0.bin -l en --convert --tmp-dir /tmp
+Restart=on-failure
+RestartSec=5
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

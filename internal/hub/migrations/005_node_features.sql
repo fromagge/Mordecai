@@ -1,0 +1,1 @@
+ALTER TABLE nodes ADD COLUMN features TEXT NOT NULL DEFAULT '[]';

@@ -1,0 +1,87 @@
+{
+  "_comment": "Reviewed upstream sources vendored into skills/ and agents/. Each pin is a full commit at least 14 days old when reviewed; include/exclude strip hooks, launchers and anything that phones home. Review notes: REVIEW.md. Refresh: python3 -I skills/_upstream/refresh.py (re-pulls the pinned commits and rewrites the vendored files, so updates show up as normal diffs). To upgrade, review the upstream diff, bump commit here, run refresh.",
+  "sources": [
+    {
+      "name": "superpowers",
+      "repo": "https://github.com/obra/superpowers.git",
+      "ref": "v7.0.1",
+      "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "root": "",
+      "include": [
+        "skills/"
+      ],
+      "exclude": [
+        "skills/diagnosing-superpowers/"
+      ],
+      "licenseFrom": "LICENSE"
+    },
+    {
+      "name": "frontend-design",
+      "repo": "https://github.com/anthropics/claude-plugins-official.git",
+      "ref": "main",
+      "commit": "30202c767cfaf325212b3921ab484f83adaec850",
+      "root": "plugins/frontend-design",
+      "include": [
+        "skills/"
+      ],
+      "exclude": [],
+      "licenseFrom": "LICENSE"
+    },
+    {
+      "name": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable.git",
+      "ref": "skill-v4.8.0",
+      "commit": "414603bf14c7a344edb466bb1f85690c77ce8b7d",
+      "root": "plugin",
+      "include": [
+        "skills/",
+        "agents/"
+      ],
+      "exclude": [
+        "skills/impeccable/scripts/"
+      ],
+      "licenseFrom": "../LICENSE"
+    },
+    {
+      "name": "caveman",
+      "repo": "https://github.com/JuliusBrussee/caveman.git",
+      "ref": "v4.0.1",
+      "commit": "d262ab3882952a59312ff3537cd86d894523c5ab",
+      "root": "plugins/caveman",
+      "include": [
+        "skills/caveman/SKILL.md"
+      ],
+      "exclude": [],
+      "licenseFrom": "../../LICENSE"
+    },
+    {
+      "name": "ffmpeg-skill",
+      "repo": "https://github.com/kajisho5/ffmpeg-skill.git",
+      "ref": "v3.1.1",
+      "commit": "f90f6392a8af50b98e137322b6b97fc32ab2bc45",
+      "root": "",
+      "dest": "skills/ffmpeg-skill/",
+      "include": [
+        "SKILL.md",
+        "scripts/",
+        "templates/",
+        "references/"
+      ],
+      "exclude": [],
+      "licenseFrom": "LICENSE"
+    },
+    {
+      "name": "be-ambitious",
+      "repo": "https://github.com/robonuggets/be-ambitious.git",
+      "ref": "main",
+      "commit": "dc116a3ebd8cf772e4d0930626f67369bd60399d",
+      "root": "",
+      "dest": "skills/be-ambitious/",
+      "include": [
+        "SKILL.md"
+      ],
+      "exclude": [],
+      "licenseFrom": "LICENSE"
+    }
+  ]
+}

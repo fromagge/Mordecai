@@ -1,0 +1,1 @@
+ALTER TABLE node_cleanup ADD COLUMN next_try TEXT NOT NULL DEFAULT '';

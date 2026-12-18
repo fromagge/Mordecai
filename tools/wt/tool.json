@@ -1,0 +1,9 @@
+{
+  "summary": "Worktree start/ship/port: new worktree from fresh origin with deps, one-shot rebase+push+cleanup, stable per-branch dev port",
+  "scope": "shared",
+  "platforms": [
+    "linux",
+    "macos"
+  ],
+  "run": "bash ~/.cache/toolbox/wt/wt.sh start <repo> <branch> [--no-install] | ship [-m \"msg\"] [--keep] | port [branch]"
+}

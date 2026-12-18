@@ -1,0 +1,9 @@
+{
+  "summary": "Read a YouTube, Facebook, Instagram or TikTok video: info, caption text, transcript (captions or local Whisper) and optional key frames",
+  "scope": "shared",
+  "platforms": [
+    "linux",
+    "macos"
+  ],
+  "run": "python3 ~/.cache/toolbox/video-read/video_read.py URL [--frames [N]] [--frames-dir DIR] [--max-minutes 20] [--no-transcribe] [--cookies FILE] [--json]"
+}

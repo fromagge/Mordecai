@@ -1,0 +1,84 @@
+<!doctype html><meta charset=utf-8>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;transition:none!important;animation:none!important}
+html,body{overflow:hidden;background:#000}
+#canvas{position:relative;overflow:hidden}
+#bg,#noise{position:absolute;inset:0}
+#noise{opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+#persp{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 50%}
+#dev{position:absolute;transform-origin:50% 50%;will-change:transform}
+#screen{position:absolute;overflow:hidden;background:#000}
+#screen img{width:100%;height:100%;display:block;object-fit:cover}
+.phone #dev{background:linear-gradient(145deg,#2a2a30,#0b0b0e 40%,#17171b);box-shadow:0 60px 120px rgba(0,0,0,.45),0 20px 40px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.09),inset 0 0 0 7px #08080a}
+.phone #screen{box-shadow:0 0 0 2px #000}
+#island{position:absolute;background:#000;border-radius:99px;z-index:3}
+.btn{position:absolute;background:#1c1c21;border-radius:3px}
+.browser #dev{background:#1e1f24;box-shadow:0 50px 110px rgba(0,0,0,.45),0 16px 34px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(255,255,255,.1)}
+#chrome{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;background:linear-gradient(#2c2d33,#232429)}
+.dot{border-radius:50%}
+#url{margin:0 auto;background:#15161a;color:#9a9ca6;border-radius:99px;text-align:center;font:500 15px "Liberation Sans",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.none #dev{box-shadow:0 50px 110px rgba(0,0,0,.45),0 16px 34px rgba(0,0,0,.3);background:#000}
+#title{position:absolute;left:0;right:0;text-align:center;font-family:"Liberation Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.25);z-index:5}
+</style>
+<div id=canvas><div id=bg></div><div id=noise></div><div id=persp><div id=dev><div id=screen><img id=img></div></div></div><div id=title></div></div>
+<script>
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, easeOut=t=>1-Math.pow(1-t,3), cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const BG={dusk:['linear-gradient(155deg,#1b1038 0%,#4a2a7a 42%,#d9627a 82%,#f6a56b 100%)','#fff'],
+ mint:['linear-gradient(155deg,#0b3d3a 0%,#18877a 50%,#a8f0d2 100%)','#fff'],
+ graphite:['linear-gradient(155deg,#0d0f14 0%,#262b36 55%,#4b5365 100%)','#fff'],
+ sand:['linear-gradient(155deg,#f8ecd9 0%,#ecd3b4 55%,#cfa985 100%)','#2b2118']};
+let S,W,H,L={};
+window.init=(spec,w,h,vw,vh)=>{
+  S=spec;W=w;H=h;const c=document.getElementById('canvas');c.style.width=w+'px';c.style.height=h+'px';
+  const frame=spec.frame||'phone';c.className=frame;
+  const bgs=spec.background||'dusk';const p=BG[bgs];
+  document.getElementById('bg').style.background=p?p[0]:bgs;
+  if(spec.noise===false)document.getElementById('noise').style.display='none';
+  const dev=document.getElementById('dev'),scr=document.getElementById('screen');
+  const hasTitle=!!spec.title, topPad=hasTitle?H*.15:H*.06, botPad=H*.05;
+  const bx=frame==='phone'?Math.round(Math.min(w,h)*.017):0, chrome=frame==='browser'?Math.round(Math.max(w,h)*.03):0;
+  const boxW=(frame==='phone'&&h>w?.88:.86)*w, boxH=h-topPad-botPad;
+  const k=Math.min((boxW-2*bx)/vw,(boxH-2*bx-chrome)/vh);
+  const sw=Math.round(vw*k),sh=Math.round(vh*k),Wd=sw+2*bx,Hd=sh+2*bx+chrome;
+  const left=(w-Wd)/2,top=topPad+(boxH-Hd)/2;
+  const rad=frame==='phone'?Math.round(sw*.13):frame==='browser'?Math.round(w*.012):Math.round(w*.016);
+  Object.assign(dev.style,{left:left+'px',top:top+'px',width:Wd+'px',height:Hd+'px',borderRadius:(frame==='phone'?rad+bx:rad)+'px'});
+  Object.assign(scr.style,{left:bx+'px',top:(bx+chrome)+'px',width:sw+'px',height:sh+'px',borderRadius:(frame==='browser'?`0 0 ${rad}px ${rad}px`:rad+'px')});
+  if(frame==='phone'){
+    const iw=Math.round(sw*.2),ih=Math.round(sw*.034),is=document.createElement('div');is.id='island';
+    Object.assign(is.style,{width:iw+'px',height:ih+'px',left:(Wd-iw)/2+'px',top:(bx+Math.round(sw*.006))+'px'});dev.appendChild(is);
+    [[.16,.07],[.25,.12],[.4,.12]].forEach(([y,hh],i)=>{const b=document.createElement('div');b.className='btn';Object.assign(b.style,{left:(i==0?Wd-1:-3)+'px',width:'4px',top:Hd*y+'px',height:Hd*hh+'px'});dev.appendChild(b)});
+  }
+  if(frame==='browser'){
+    const ch=document.createElement('div');ch.id='chrome';ch.style.height=chrome+'px';ch.style.borderRadius=`${rad}px ${rad}px 0 0`;ch.style.padding=`0 ${chrome*.5}px`;
+    const d=chrome*.3;['#ff5f57','#febc2e','#28c840'].forEach(col=>{const e=document.createElement('div');e.className='dot';Object.assign(e.style,{width:d+'px',height:d+'px',background:col,marginRight:d*.6+'px'});ch.appendChild(e)});
+    const u=document.createElement('div');u.id='url';u.textContent=spec.url||'localhost';Object.assign(u.style,{height:chrome*.58+'px',lineHeight:chrome*.58+'px',width:Wd*.42+'px',fontSize:chrome*.3+'px',marginRight:(d*3.6+d*1.8)+'px'});ch.appendChild(u);dev.appendChild(ch);
+  }
+  const t=document.getElementById('title');
+  if(hasTitle){t.textContent=spec.title;t.style.top=(H*.05)+'px';t.style.fontSize=Math.round(Math.min(w,h)*.062)+'px';t.style.color=spec.titleColor||(p?p[1]:'#fff');t.style.opacity=0;t.style.lineHeight=1.1}
+  L={left,top,Wd,Hd,sw,sh,ox:bx,oy:bx+chrome,cx:left+Wd/2,cy:top+Hd/2};
+};
+// zoom envelope 0..1 for zoom z at source time ts
+const env=(z,ts)=>{const ti=.5,to=.5,a=z.at,b=z.at+z.dur;if(ts<a||ts>b)return 0;if(ts<a+ti)return ease((ts-a)/ti);if(ts>b-to)return ease((b-ts)/to);return 1};
+window.frame=async(url,ts,to)=>{
+  const img=document.getElementById('img');img.src=url;await img.decode().catch(()=>{});
+  const zs=S.zooms||[];let E=0,wsum=0,fx=0,fy=0,sc=1,best=null;
+  for(const z of zs){const e=env(z,ts);if(e>0){wsum+=e;fx+=e*z.x;fy+=e*z.y;if(e>E){E=e;best=z}}}
+  let scale=1,tx=0,ty=0;
+  if(best){const zmax=best.scale||1.6;scale=1+(zmax-1)*E;fx/=wsum;fy/=wsum;
+    const px=L.ox+fx*L.sw-L.Wd/2,py=L.oy+fy*L.sh-L.Hd/2,m=24;
+    const want=(c,half,p,Wc,cc)=>{let t=(Wc/2-cc)*E-scale*p*E;const lo=Wc-m-cc-scale*half,hi=m-cc+scale*half;return lo>hi?(lo+hi)/2:cl(t,lo,hi)};
+    tx=want(0,L.Wd/2,px,W,L.cx);ty=want(0,L.Hd/2,py,H,L.cy);}
+  const tilt=S.tilt===undefined?8:S.tilt;
+  const flat=1-E;
+  let ry=tilt*(-.55+.35*Math.sin(2*Math.PI*to/9))*flat, rx=tilt*(.4+.2*Math.sin(2*Math.PI*to/7+1))*flat;
+  // intro
+  let op=1,is=1,iy=0,irx=0;
+  if(S.intro){const d=.9,u=cl(to/d,0,1),e=easeOut(u);is=.86+.14*e;iy=(1-e)*H*.05;irx=(1-e)*-18;op=cl(u*2.5,0,1)}
+  const dev=document.getElementById('dev');
+  dev.style.opacity=op;
+  dev.style.transform=`translate(${tx}px,${ty+iy}px) scale(${scale*is}) rotateX(${rx+irx}deg) rotateY(${ry}deg)`;
+  const t=document.getElementById('title');
+  if(S.title){const u=cl((to-(S.intro?.5:.2))/.7,0,1);t.style.opacity=easeOut(u)*(1-E);t.style.transform=`translateY(${(1-easeOut(u))*14}px)`}
+};
+</script>

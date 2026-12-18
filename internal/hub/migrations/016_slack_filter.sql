@@ -1,0 +1,1 @@
+ALTER TABLE projects ADD COLUMN slack_filter TEXT NOT NULL DEFAULT '';

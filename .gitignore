@@ -1,0 +1,17 @@
+node_modules/
+web/dist/
+bin/
+dist/
+data/
+*.db
+config/hub.toml
+config/node.toml
+web/src/api/fixtures/real-*.json
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+graphify-out/
+web/src/api/fixtures/slack-real-*.json
+web/src/api/fixtures/work-real-*.json
+.claude/worktrees/
+__pycache__/

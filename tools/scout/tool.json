@@ -1,0 +1,6 @@
+{
+  "summary": "Drive the shared Scout browser (Google Chrome on the Personal node, live at /scout/): open, look, click, type, press, scroll",
+  "scope": "shared",
+  "platforms": ["linux"],
+  "run": "scout open <url> | look | click <n|\"text\"> | type <n> <text> [--enter] | press <key> | scroll [up|down] | wait <s> | tabs"
+}

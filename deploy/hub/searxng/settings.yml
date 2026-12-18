@@ -1,0 +1,44 @@
+# SearXNG for Switchboard agents: localhost only, JSON API, no limiter (only local callers).
+use_default_settings:
+  engines:
+    keep_only:
+      - brave
+      - brave.news
+      - wikipedia
+      - wikidata
+      - github
+      - stackoverflow
+      - arxiv
+      - pypi
+      - npm
+      - marginalia
+      - arch linux wiki
+      - mdn
+general:
+  instance_name: "switchboard-search"
+  enable_metrics: false
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "auto"
+  formats: [html, json]
+server:
+  bind_address: "127.0.0.1"
+  port: 8888
+  secret_key: "REPLACED_BY_INSTALL"
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  method: "GET"
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 8.0
+  pool_connections: 50
+  pool_maxsize: 10
+ui:
+  static_use_hash: true
+engines:
+  - name: github
+    timeout: 8.0
+  - name: npm
+    disabled: false

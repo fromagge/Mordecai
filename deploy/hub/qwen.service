@@ -1,0 +1,24 @@
+[Unit]
+Description=Qwen routing model (llama.cpp server, Vulkan GPU), started by the hub on demand
+After=network.target
+
+[Service]
+User=jeff
+Group=jeff
+SupplementaryGroups=render video
+Environment=LD_LIBRARY_PATH=/opt/jeff/bin
+Environment=HOME=/var/cache/jeff
+Environment=MESA_SHADER_CACHE_DIR=/var/cache/jeff
+CacheDirectory=jeff
+# -lm none: mmap would count against the cgroup. --cache-ram 0: the prompt cache would OOM it.
+ExecStart=/opt/jeff/bin/llama-server -m /opt/qwen/Qwen3-4B-Instruct-2507-Q4_K_M.gguf --host 127.0.0.1 --port 8096 -c 4096 -np 1 -ngl 99 -lm none --cache-ram 0 -t 2 --no-webui
+Restart=on-failure
+RestartSec=5
+MemoryMax=800M
+MemorySwapMax=0
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+# No [Install]: the hub starts and stops it through the GPU queue.

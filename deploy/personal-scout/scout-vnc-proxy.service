@@ -1,0 +1,15 @@
+[Unit]
+Description=Scout screen proxy: /run/scout/vnc.sock -> 127.0.0.1:5999 (tunnel from the Personal node)
+
+[Service]
+User=scout
+Group=switchboard
+RuntimeDirectory=scout
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/usr/bin/socat UNIX-LISTEN:/run/scout/vnc.sock,fork,mode=0660 TCP:127.0.0.1:5999
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

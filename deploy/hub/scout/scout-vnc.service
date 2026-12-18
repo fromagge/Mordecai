@@ -1,0 +1,19 @@
+[Unit]
+Description=Scout screen (x11vnc on a unix socket; Switchboard serves it at /scout/)
+Requires=scout-xvfb.service
+After=scout-xvfb.service
+
+[Service]
+User=scout
+Group=switchboard
+RuntimeDirectory=scout
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/usr/bin/x11vnc -display :99 -unixsock /run/scout/vnc.sock -rfbport 0 -forever \
+  -shared -nopw -noxdamage -quiet
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

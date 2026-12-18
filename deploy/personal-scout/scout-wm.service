@@ -1,0 +1,14 @@
+[Unit]
+Description=Scout window manager (openbox on :99)
+Requires=scout-xvfb.service
+After=scout-xvfb.service
+
+[Service]
+User=scout
+Environment=DISPLAY=:99
+ExecStartPre=/bin/sleep 1
+ExecStart=/usr/bin/openbox
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

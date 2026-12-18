@@ -1,0 +1,71 @@
+# downloads_dir = "data/downloads" # default: <data_dir>/downloads
+listen = "127.0.0.1:7777" # Use 0.0.0.0:7777 on a trusted LAN.
+password_bcrypt = "REPLACE_WITH_OUTPUT_OF_hub_hash-password" # required unless [auth] password_login = false
+data_dir = "data"
+history_limit = 500 # Maximum events replayed on subscription; REST default page size.
+
+[[nodes]]
+id = "laptop"
+token = "REPLACE_WITH_RANDOM_SECRET"
+
+# Optional single sign-on with Authentik. See deploy/hub/authentik.md.
+# [auth]
+# password_login = true                 # false hides the password form (requires OIDC or forward)
+# trusted_proxies = ["192.168.10.100/32"]   # reverse proxies whose X-Forwarded-Proto is trusted
+#
+# [auth.oidc]
+# issuer = "https://auth.example.com/application/o/switchboard/"
+# client_id = "switchboard"
+# client_secret_file = "/etc/switchboard/oidc-secret"   # regular file, mode 0600
+# redirect_url = "https://switchboard.example.com/api/auth/oidc/callback"
+# scopes = ["openid", "profile", "email", "groups"]
+# allowed_groups = ["switchboard-users"]  # any match; empty (with allowed_emails) = any authenticated user
+# allowed_emails = []
+# label = "Sign in with Authentik"
+#
+# [auth.forward]                         # identity header from a trusted proxy outpost
+# header = "X-authentik-username"
+# trusted_proxies = ["192.168.10.100/32"]
+
+# [transcribe] and [jeff] below are only defaults. Once you save the Voice notes or Jeff tab in
+# Settings, the hub keeps those values in its database and they win over this file, with no restart.
+# Chats, Skills and the other Settings tabs have no entry here and start from built-in defaults.
+#
+# Voice notes on the Tickets tab. url is tried first, then cmd. See README "Tickets and transcription".
+# [transcribe]
+# url = "http://192.168.10.30:8080/inference"   # whisper.cpp whisper-server, or OpenAI-compatible /v1/audio/transcriptions
+# model = ""                                # optional "model" form field
+# timeout = "120s"
+# cmd = ["/opt/switchboard/transcribe-whisper-cpu.sh", "{file}"]
+
+# Jeff, the local router model (llama-server on the hub card, see deploy/hub/jeff.service).
+# Setting url turns on routing of new chats (role, workstream, skill); leave it out to keep it off.
+# [jeff]
+# url = "http://127.0.0.1:8095"
+# timeout = "500ms"               # per decision; on failure callers fall back
+
+# The hub's GPU holds one model at a time. With enabled = true the hub starts a model's systemd
+# unit when a job needs it (Whisper first, then routing) and stops it after idle seconds with
+# nothing to do. Needs deploy/hub/install-gpu-queue.sh (polkit rule, units not started at boot).
+# Without it nothing is controlled and the services are expected to run on their own.
+# [gpu]
+# enabled = true
+# idle = "60s"
+# load_timeout = "60s"
+# [gpu.units]
+# whisper = "whisper-server.service"
+# jeff = "jeff.service"
+# qwen = "qwen.service"
+# What the Overview prices local jobs at, to show what they saved against the cloud. These are
+# the defaults: OpenAI Whisper (whisper-1) per audio minute, Claude Haiku 5.5 per million tokens
+# for routing, and electricity per kWh (only the power above the card's idle draw counts).
+# [gpu.prices]
+# whisper_per_minute_usd = 0.006
+# route_input_per_mtok_usd = 0.10
+# route_output_per_mtok_usd = 0.50
+# kwh_usd = 0.20
+
+# Qwen, the local model that will route Personal chats (deploy/hub/qwen.service).
+# [qwen]
+# url = "http://127.0.0.1:8096"
+# timeout = "20s"

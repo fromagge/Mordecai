@@ -1,0 +1,9 @@
+{
+  "summary": "Personal node only: YouTube product research topics (cached transcripts, corpus, verified notes)",
+  "scope": "project",
+  "platforms": [
+    "linux"
+  ],
+  "run": "python3 ~/.cache/toolbox/yt-investigate/yt_investigate.py search|topics|show|note|refresh ...",
+  "project": "6128ed38f642ac19c02b46deeaf01a81"
+}

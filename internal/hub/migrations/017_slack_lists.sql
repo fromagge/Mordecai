@@ -1,0 +1,1 @@
+ALTER TABLE projects ADD COLUMN slack_lists TEXT NOT NULL DEFAULT '[]';

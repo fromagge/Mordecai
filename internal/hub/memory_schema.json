@@ -1,0 +1,131 @@
+{
+  "type": "object",
+  "properties": {
+    "memories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "project",
+              "workstream",
+              "you"
+            ]
+          },
+          "workstream": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "preference",
+              "rule",
+              "fact",
+              "gotcha",
+              "procedure",
+              "reference",
+              "person",
+              "environment"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "body_md": {
+            "type": "string"
+          },
+          "source_session_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "scope",
+          "kind",
+          "title",
+          "body_md",
+          "source_session_ids",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "instructions_md": {
+            "type": "string"
+          },
+          "workstreams": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "is_project_default": {
+            "type": "boolean"
+          },
+          "moved": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string",
+                  "enum": [
+                    "you",
+                    "project"
+                  ]
+                }
+              },
+              "required": [
+                "text",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "instructions_md",
+          "workstreams",
+          "is_project_default"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "memories",
+    "roles"
+  ],
+  "additionalProperties": false
+}

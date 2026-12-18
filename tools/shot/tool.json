@@ -1,0 +1,9 @@
+{
+  "summary": "Headless Chromium screenshots of a URL at phone and desktop widths, flags horizontal overflow; can log in, click and run JS first",
+  "scope": "shared",
+  "platforms": [
+    "linux",
+    "macos"
+  ],
+  "run": "node ~/.cache/toolbox/shot/shot.cjs <url> [--widths 390,1280] [--cookie n=v] [--click SEL]... [--eval JS] [--name LABEL]"
+}

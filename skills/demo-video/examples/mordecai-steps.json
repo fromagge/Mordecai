@@ -1,0 +1,4 @@
+[{"goto":"http://127.0.0.1:5391/?mock=1"},{"wait":1500},{"scroll":420,"after":900},{"scroll":-420,"after":600},
+ {"click":"Retention job: archive samples past policy","after":1500},
+ {"click":"2 steps","after":1500},
+ {"click":"go test ./internal/retention/","after":1800}]

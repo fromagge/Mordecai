@@ -1,0 +1,23 @@
+[Unit]
+Description=SearXNG (localhost) for Switchboard agent web search
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=searxng
+Group=searxng
+WorkingDirectory=/opt/searxng/src
+Environment=SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
+ExecStart=/opt/searxng/venv/bin/python -m searx.webapp
+Restart=on-failure
+RestartSec=5
+MemoryMax=400M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/searxng
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

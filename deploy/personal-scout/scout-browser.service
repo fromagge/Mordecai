@@ -1,0 +1,22 @@
+[Unit]
+Description=Scout shared Google Chrome (real window, WebGL via Mesa; DevTools on 127.0.0.1:9222)
+Requires=scout-xvfb.service
+After=scout-xvfb.service scout-wm.service
+
+[Service]
+User=scout
+Environment=DISPLAY=:99
+Environment=TZ=America/Panama
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/bin/google-chrome --user-data-dir=/var/lib/scout/profile \
+  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 \
+  --remote-allow-origins=http://127.0.0.1:9222 \
+  --no-first-run --no-default-browser-check --disable-sync --password-store=basic \
+  --use-gl=angle --use-angle=gl --ignore-gpu-blocklist \
+  --lang=es-CO --window-size=1920,1080 --start-maximized about:blank
+Restart=on-failure
+RestartSec=5
+MemoryMax=3000M
+
+[Install]
+WantedBy=multi-user.target

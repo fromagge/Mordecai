@@ -1,0 +1,47 @@
+{
+  "name": "switchboard-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "npm --prefix eslint ci --no-audit --no-fund --silent && eslint/node_modules/.bin/eslint -c eslint/eslint.config.js src",
+    "format": "prettier --config .prettierrc --write \"src/**/*.{ts,tsx}\" \"../e2e/**/*.ts\"",
+    "format:check": "prettier --config .prettierrc --check \"src/**/*.{ts,tsx}\" \"../e2e/**/*.ts\""
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@types/three": "^0.187.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "diff": "^9.0.0",
+    "emojibase-data": "^16.0.3",
+    "gsap": "^3.15.1",
+    "highlight.js": "~11.11.1",
+    "lucide-react": "^1.61.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^6.30.6",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/diff": "^7.0.2",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.1.2",
+    "autoprefixer": "^10.6.1",
+    "postcss": "^8.5.31",
+    "prettier": "3.9.10",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

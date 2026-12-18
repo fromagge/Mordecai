@@ -1,0 +1,9 @@
+{
+  "summary": "Deploy the Mordecai hub from a clean origin/master worktree and verify the running version",
+  "scope": "project",
+  "platforms": [
+    "linux"
+  ],
+  "run": "sh ~/.cache/toolbox/hub-deploy/hub-deploy.sh ~/worktrees/my-feature",
+  "project": "6128ed38f642ac19c02b46deeaf01a81"
+}
